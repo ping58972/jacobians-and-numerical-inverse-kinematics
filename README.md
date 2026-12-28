@@ -4,6 +4,26 @@ I built a kinematics model and a damped numerical inverse kinematics solver for 
 
 [![Simulated seven-joint arm iterating toward a target tool pose](media/preview.gif)](media/ik-convergence.mp4)
 
+## Run the standalone demo
+
+The runnable project uses an original seven-axis serial arm defined by its joint axes and link offsets. It checks the analytic Jacobian against central differences and benchmarks body- and world-frame solvers on generated targets. The Forte and MuJoCo benchmarks below come from the earlier simulation study.
+
+From the repository root, create and activate a Python virtual environment, then install the dependencies.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+```bash
+python kinematics.py
+python kinematics.py --targets 200 --seed 23 --spread 0.9 --output runs/wide-workspace
+python kinematics.py --step-size 0.5 --joint-step-cap 0.2 --output runs/capped
+```
+
+The [arm model](arm.py) provides forward kinematics, the geometric Jacobian and the damped pose solver. The [benchmark CLI](kinematics.py) writes per-target success, errors and solver iterations to CSV, as well as a workspace and convergence plot.
+
 ## What I built
 
 - Composed link transforms in SE(3) to compute the end-effector pose. Sampled joint configurations to estimate radial reach and compared the model's output with MuJoCo.
