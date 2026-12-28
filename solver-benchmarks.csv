@@ -1,0 +1,16 @@
+comparison,configuration,targets,solved_percent,median_iterations
+Frame pairing,Matched world,100,63,96
+Frame pairing,Matched body,100,63,96
+Frame pairing,Body Jacobian with world error,100,7,300
+Frame pairing,World Jacobian with body error,100,10,300
+Restarts,1 attempt,200,53.5,234
+Restarts,3 attempts,200,77.5,96
+Restarts,5 attempts,200,89.5,47
+Step size,1.00,200,53.5,234
+Step size,0.70,200,54.5,123
+Step size,0.40,200,61,101
+Step size,0.10,200,52.5,300
+Step cap,No cap,200,53.5,234
+Step cap,1.0 rad,200,66,31
+Step cap,0.5 rad,200,63.5,48
+Step cap,0.2 rad,200,62.5,80
